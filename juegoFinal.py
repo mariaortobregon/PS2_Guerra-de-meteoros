@@ -23,13 +23,13 @@ fuente_small = pygame.font.SysFont(None, 34)
 
 meteoritos = []
 nivel = 1
-METEORITO_TAM = 30
+METEORITO_TAM = 90
 VELOCIDAD_METEORITO = 60
 INTERVALO_APARICION = 500
 ultimo_spawn = pygame.time.get_ticks()
 aumento = 70
 ganaste = False
-JUGADOR_ANCHO, JUGADOR_ALTO = 50, 20
+JUGADOR_ANCHO, JUGADOR_ALTO = 70, 70
 jugador_x = ANCHO // 2 - JUGADOR_ANCHO // 2
 jugador_y = ALTO - 50
 VELOCIDAD_JUGADOR = 6
@@ -40,11 +40,20 @@ meteoritos = []
 METEORITO_TAM = 30
 VELOCIDAD_METEORITO = 4
 
+
+
 sprite_grigio = pygame.image.load("media/grigio.jpeg").convert_alpha()
 sprite_bruno = pygame.image.load("media/bruno.jpeg").convert_alpha()
 
-sprite_grigio = pygame.transform.scale(sprite_grigio, (50,50))
-sprite_bruno = pygame.transform.scale(sprite_bruno, (50,50))
+sprite_grigio = pygame.transform.scale(sprite_grigio, (70,70))
+sprite_bruno = pygame.transform.scale(sprite_bruno, (70,70))
+
+sprite_grigio = pygame.transform.rotate(sprite_grigio, (-90))
+sprite_bruno = pygame.transform.rotate(sprite_bruno, (-90))
+
+
+
+
 # TODO 1: Define cada cuántos milisegundos debe aparecer un meteorito nuevo.
 # Sugerencia: 800 (0.8 segundos)
 INTERVALO_APARICION = 800
@@ -116,19 +125,32 @@ while corriendo:
     pantalla.blit(texto_nivel, (10,40))
     pantalla.blit(texto_puntuaje, (10,10))
     if perdiste:
+           boton_rect = pygame.Rect(ANCHO // 2, ALTO // 4, JUGADOR_ALTO, JUGADOR_ANCHO)
+           pygame.draw.rect(pantalla, COLOR_JUGADOR, boton_rect)
            texto = fuente.render("perdiste", True, color_texto)
            textop = fuente_small.render(f"llegaste al nivel:  {nivel}", True, color_texto)
            rect_texto = texto.get_rect(center=(ANCHO // 2, ALTO // 2))
            pantalla.blit(texto, rect_texto)
            rect_textop = textop.get_rect(center=(ANCHO // 2, ALTO // 2 + 40))
            pantalla.blit(textop, rect_textop)
+           mouse = pygame.mouse.get_pos()
            juego_terminado = True
+           if boton_rect.collidepoint(mouse):
+                print("reiniciar")
+                nivel = 0
+                puntuaje = 0
+                juego_terminado = False
+                meteoritos = []
+                VELOCIDAD_METEORITO = 4
+                perdiste = False
+
+
     if ganaste:
         texto_w = fuente.render("ganaste!!", True, "white")
         rect_texto = texto_w.get_rect(center=(ANCHO // 2, ALTO // 2))
         pantalla.blit(texto_w, rect_texto)
         juego_terminado = True
-    
+        
     
     
     pygame.display.flip()
